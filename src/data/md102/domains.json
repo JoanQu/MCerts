@@ -1,0 +1,26 @@
+[
+  {
+    "id": "deploy-maintain",
+    "name": "Deploy and maintain Windows client",
+    "percentage": "25–30%",
+    "color": "#0078D4"
+  },
+  {
+    "id": "identity-compliance",
+    "name": "Manage identity and compliance",
+    "percentage": "15–20%",
+    "color": "#7FBA00"
+  },
+  {
+    "id": "devices",
+    "name": "Manage, maintain, and protect devices",
+    "percentage": "40–45%",
+    "color": "#FFB900"
+  },
+  {
+    "id": "applications",
+    "name": "Manage applications",
+    "percentage": "10–15%",
+    "color": "#F25022"
+  }
+]

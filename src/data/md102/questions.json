@@ -1,0 +1,514 @@
+[
+  {
+    "id": "md102-001",
+    "domain": "Deploy and maintain Windows client",
+    "topic": "Windows Autopilot",
+    "difficulty": "medium",
+    "question": "A company wants to deploy new laptops to remote employees without IT physically handling the devices. The laptops should be automatically configured with corporate settings when employees sign in for the first time. Which Windows Autopilot deployment mode should be used?",
+    "options": [
+      "A. Windows Autopilot for existing devices",
+      "B. Windows Autopilot user-driven mode",
+      "C. Windows Autopilot self-deploying mode",
+      "D. Windows Autopilot pre-provisioning (white glove)"
+    ],
+    "correctAnswer": "B",
+    "explanation": "Windows Autopilot user-driven mode allows end users to set up their own device by signing in with their Azure AD credentials. The device is automatically enrolled in Intune and configured according to the assigned profile. This is ideal for remote deployment scenarios where IT cannot physically access the device.",
+    "microsoftLearnUrl": "https://learn.microsoft.com/en-us/autopilot/user-driven"
+  },
+  {
+    "id": "md102-002",
+    "domain": "Deploy and maintain Windows client",
+    "topic": "Windows Autopilot",
+    "difficulty": "hard",
+    "question": "During a Windows Autopilot pre-provisioning deployment, a technician completes the device preparation phase but the device does not show a 'Reseal' option. What is the most likely cause?",
+    "options": [
+      "A. The device is not connected to the internet",
+      "B. The Enrollment Status Page (ESP) failed during the device phase",
+      "C. The Autopilot profile does not have pre-provisioning enabled",
+      "D. The technician is not using a global administrator account"
+    ],
+    "correctAnswer": "C",
+    "explanation": "For the 'Reseal' button to appear after the device phase of pre-provisioning (white glove), the Autopilot deployment profile must have the 'Allow pre-provisioned deployment' toggle enabled. Without this setting, the pre-provisioning flow cannot complete and the reseal option will not be shown.",
+    "microsoftLearnUrl": "https://learn.microsoft.com/en-us/autopilot/pre-provision"
+  },
+  {
+    "id": "md102-003",
+    "domain": "Deploy and maintain Windows client",
+    "topic": "Windows Upgrade",
+    "difficulty": "easy",
+    "question": "An administrator needs to upgrade Windows 10 devices to Windows 11 using Microsoft Intune. Which feature should be used to manage this upgrade at scale?",
+    "options": [
+      "A. Windows Update for Business",
+      "B. Microsoft Deployment Toolkit (MDT)",
+      "C. System Center Configuration Manager (SCCM)",
+      "D. Windows Setup.exe with command line switches"
+    ],
+    "correctAnswer": "A",
+    "explanation": "Windows Update for Business (WUfB) integrated with Intune allows administrators to manage Windows feature updates at scale. By creating a Feature Update policy in Intune, you can target devices for an upgrade to a specific Windows version and control the rollout.",
+    "microsoftLearnUrl": "https://learn.microsoft.com/en-us/windows/deployment/update/waas-manage-updates-wufb"
+  },
+  {
+    "id": "md102-004",
+    "domain": "Deploy and maintain Windows client",
+    "topic": "Enrollment Status Page",
+    "difficulty": "medium",
+    "question": "A company uses Autopilot and wants to ensure that specific apps are installed and policies are applied before users can access their desktop. Which Intune feature should the administrator configure?",
+    "options": [
+      "A. Conditional Access policy",
+      "B. Enrollment Status Page (ESP)",
+      "C. Device Compliance policy",
+      "D. App Protection policy"
+    ],
+    "correctAnswer": "B",
+    "explanation": "The Enrollment Status Page (ESP) blocks user access to the desktop until required apps are installed and policies are applied. It can be configured to track device setup and account setup phases, ensuring a fully configured device before user access.",
+    "microsoftLearnUrl": "https://learn.microsoft.com/en-us/intune/enrollment/windows-enrollment-status"
+  },
+  {
+    "id": "md102-005",
+    "domain": "Deploy and maintain Windows client",
+    "topic": "Windows Subscription Activation",
+    "difficulty": "easy",
+    "question": "A user with a Microsoft 365 E3 license signs into a Windows 10 Pro device. What happens automatically regarding the Windows license?",
+    "options": [
+      "A. Nothing; a separate Windows 11 Enterprise license must be purchased",
+      "B. The device upgrades to Windows 10 Enterprise via Subscription Activation",
+      "C. The device requires a manual product key entry",
+      "D. The device downgrades to Windows 10 Home"
+    ],
+    "correctAnswer": "B",
+    "explanation": "Windows Subscription Activation allows devices running Windows 10/11 Pro to automatically upgrade to Enterprise edition when a user with an eligible Microsoft 365 or Windows Enterprise subscription signs in. No manual key entry is needed—it happens seamlessly via Azure AD.",
+    "microsoftLearnUrl": "https://learn.microsoft.com/en-us/windows/deployment/windows-subscription-activation"
+  },
+  {
+    "id": "md102-006",
+    "domain": "Deploy and maintain Windows client",
+    "topic": "Intune Enrollment",
+    "difficulty": "medium",
+    "question": "A company wants personal (BYOD) Windows devices to be enrolled in Intune so only corporate apps are managed, not the entire device. Which enrollment type should be configured?",
+    "options": [
+      "A. Azure AD Join with full Intune MDM enrollment",
+      "B. Workplace Join with Intune MAM-WE (without enrollment)",
+      "C. Hybrid Azure AD Join",
+      "D. Windows Autopilot self-deploying mode"
+    ],
+    "correctAnswer": "B",
+    "explanation": "Mobile Application Management without enrollment (MAM-WE) allows organizations to manage corporate apps and data on personal devices without enrolling the device in MDM. Users register their devices via Workplace Join, and only corporate app data is managed—personal data remains private.",
+    "microsoftLearnUrl": "https://learn.microsoft.com/en-us/intune/apps/app-protection-policy"
+  },
+  {
+    "id": "md102-007",
+    "domain": "Deploy and maintain Windows client",
+    "topic": "Windows Autopilot",
+    "difficulty": "hard",
+    "question": "An administrator registers device hardware hashes in the Autopilot device list. After the first OOBE sign-in by an employee, the device is Azure AD joined and Intune enrolled but the Autopilot profile was not applied. What should the administrator verify first?",
+    "options": [
+      "A. The user has a valid Intune license assigned",
+      "B. The Autopilot profile is assigned to a group that contains the device",
+      "C. The device's BIOS is set to UEFI mode",
+      "D. The device has TPM 2.0 enabled"
+    ],
+    "correctAnswer": "B",
+    "explanation": "Autopilot profiles must be assigned to a device group (or a user group for user-driven mode) in Intune. If the profile assignment is missing or the device/user is not a member of the target group, the profile will not be applied during OOBE, even if the hardware hash is correctly registered.",
+    "microsoftLearnUrl": "https://learn.microsoft.com/en-us/autopilot/profiles"
+  },
+  {
+    "id": "md102-008",
+    "domain": "Manage identity and compliance",
+    "topic": "Conditional Access",
+    "difficulty": "medium",
+    "question": "A company requires that all users accessing Microsoft 365 from outside the corporate network must use multi-factor authentication. Which technology should be configured to enforce this requirement?",
+    "options": [
+      "A. Azure AD Password Protection",
+      "B. Azure AD Identity Protection risk policies",
+      "C. Conditional Access policies",
+      "D. Microsoft Defender for Identity"
+    ],
+    "correctAnswer": "C",
+    "explanation": "Conditional Access policies in Azure AD (Microsoft Entra ID) allow you to enforce MFA based on conditions such as location (named locations / network ranges), user, application, device state, and more. A policy can be configured to require MFA when users sign in from outside trusted/named locations.",
+    "microsoftLearnUrl": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview"
+  },
+  {
+    "id": "md102-009",
+    "domain": "Manage identity and compliance",
+    "topic": "Microsoft Purview / Compliance",
+    "difficulty": "medium",
+    "question": "An administrator needs to prevent users from sharing files containing credit card numbers via email or Teams. Which Microsoft 365 feature should be configured?",
+    "options": [
+      "A. Sensitivity labels",
+      "B. Data Loss Prevention (DLP) policies",
+      "C. Insider Risk Management",
+      "D. Communication Compliance"
+    ],
+    "correctAnswer": "B",
+    "explanation": "Data Loss Prevention (DLP) policies in Microsoft Purview detect and prevent sharing of sensitive information (like credit card numbers, SSNs) across Microsoft 365 services including Exchange Online, Teams, SharePoint, and OneDrive. DLP uses sensitive information types (SITs) to identify and block or alert on policy violations.",
+    "microsoftLearnUrl": "https://learn.microsoft.com/en-us/purview/dlp-overview-plan-for-dlp"
+  },
+  {
+    "id": "md102-010",
+    "domain": "Manage identity and compliance",
+    "topic": "Azure AD / Entra ID",
+    "difficulty": "easy",
+    "question": "A company wants to ensure that only compliant and Azure AD-joined devices can access corporate resources. Which Conditional Access grant control should be used?",
+    "options": [
+      "A. Require approved client app",
+      "B. Require device to be marked as compliant",
+      "C. Require hybrid Azure AD joined device",
+      "D. Require app protection policy"
+    ],
+    "correctAnswer": "B",
+    "explanation": "The 'Require device to be marked as compliant' grant control in Conditional Access ensures only devices that meet all Intune compliance policy requirements can access resources. This works for both Azure AD joined and Hybrid Azure AD joined devices enrolled in Intune.",
+    "microsoftLearnUrl": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-grant"
+  },
+  {
+    "id": "md102-011",
+    "domain": "Manage identity and compliance",
+    "topic": "Windows Hello for Business",
+    "difficulty": "medium",
+    "question": "A company wants to replace password-based logins with biometric or PIN authentication on Windows 11 devices managed by Intune. Which feature should be deployed?",
+    "options": [
+      "A. Azure AD SSPR (Self-Service Password Reset)",
+      "B. Windows Hello for Business",
+      "C. Microsoft Authenticator app",
+      "D. FIDO2 security keys only"
+    ],
+    "correctAnswer": "B",
+    "explanation": "Windows Hello for Business provides password-less authentication using biometrics (fingerprint, face recognition) or a PIN backed by public-key cryptography. It replaces the traditional password and can be deployed and configured via Intune on Azure AD-joined or Hybrid Azure AD-joined devices.",
+    "microsoftLearnUrl": "https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/"
+  },
+  {
+    "id": "md102-012",
+    "domain": "Manage identity and compliance",
+    "topic": "Compliance Policies",
+    "difficulty": "easy",
+    "question": "A device enrolled in Intune has not checked in for 45 days. The compliance policy has a '30-day' grace period configured before marking devices as non-compliant. What is the current compliance state of this device?",
+    "options": [
+      "A. Compliant",
+      "B. Not compliant",
+      "C. In grace period",
+      "D. Error"
+    ],
+    "correctAnswer": "B",
+    "explanation": "If a device exceeds the grace period without meeting compliance requirements (or checking in), it is marked as 'Not compliant' in Intune. Since 45 days exceeds the 30-day grace period, the device is non-compliant. Conditional Access policies can then block access for non-compliant devices.",
+    "microsoftLearnUrl": "https://learn.microsoft.com/en-us/intune/protect/device-compliance-get-started"
+  },
+  {
+    "id": "md102-013",
+    "domain": "Manage, maintain, and protect devices",
+    "topic": "Microsoft Intune - Configuration Profiles",
+    "difficulty": "medium",
+    "question": "An administrator wants to configure a custom Wi-Fi profile for Windows 10 devices using Intune. The Wi-Fi network uses WPA2-Enterprise with certificate-based authentication. Which profile type should be created first?",
+    "options": [
+      "A. Email profile",
+      "B. SCEP or PKCS certificate profile",
+      "C. VPN profile",
+      "D. Endpoint protection profile"
+    ],
+    "correctAnswer": "B",
+    "explanation": "WPA2-Enterprise with certificate-based authentication requires device certificates for authentication. In Intune, you must first create a SCEP (Simple Certificate Enrollment Protocol) or PKCS certificate profile to deploy the required certificates to devices, before creating the Wi-Fi profile that references those certificates.",
+    "microsoftLearnUrl": "https://learn.microsoft.com/en-us/intune/configuration/wi-fi-settings-windows"
+  },
+  {
+    "id": "md102-014",
+    "domain": "Manage, maintain, and protect devices",
+    "topic": "Microsoft Defender for Endpoint",
+    "difficulty": "medium",
+    "question": "A security analyst notices that a Windows 11 device is showing repeated failed login attempts in Microsoft Defender for Endpoint. The analyst wants to isolate the device immediately while investigating. Which action should they take in the Defender portal?",
+    "options": [
+      "A. Offboard the device from Defender for Endpoint",
+      "B. Run antivirus scan on the device",
+      "C. Isolate device using the 'Isolate device' action",
+      "D. Unenroll the device from Intune"
+    ],
+    "correctAnswer": "C",
+    "explanation": "Microsoft Defender for Endpoint's 'Isolate device' response action cuts off all network connections to the device (except the Defender for Endpoint service connection), preventing lateral movement while keeping the device reachable for investigation. This is a key containment action in incident response.",
+    "microsoftLearnUrl": "https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts"
+  },
+  {
+    "id": "md102-015",
+    "domain": "Manage, maintain, and protect devices",
+    "topic": "BitLocker",
+    "difficulty": "medium",
+    "question": "An administrator is configuring BitLocker using Intune for Windows 11 devices without a TPM chip. Which BitLocker configuration allows encryption without TPM?",
+    "options": [
+      "A. Configure 'Allow BitLocker without a compatible TPM' in the Endpoint Security BitLocker policy",
+      "B. BitLocker cannot function without TPM; hardware must be replaced",
+      "C. Enable the 'Silent encryption' setting in Intune",
+      "D. Use a startup PIN only policy"
+    ],
+    "correctAnswer": "A",
+    "explanation": "BitLocker can be configured to run without a TPM chip by enabling the 'Allow BitLocker without a compatible TPM' policy setting. When TPM is absent, BitLocker requires either a USB startup key or a PIN on startup. This setting is available in Intune's Endpoint Security > Disk Encryption policy.",
+    "microsoftLearnUrl": "https://learn.microsoft.com/en-us/intune/protect/encrypt-devices"
+  },
+  {
+    "id": "md102-016",
+    "domain": "Manage, maintain, and protect devices",
+    "topic": "Windows Update Management",
+    "difficulty": "easy",
+    "question": "A company wants to delay Windows quality updates by 10 days for all managed Windows 11 devices to allow internal testing before deployment. Which Intune policy should be used?",
+    "options": [
+      "A. Windows 10 and later update ring policy with deferral settings",
+      "B. Device compliance policy",
+      "C. Endpoint detection and response policy",
+      "D. Device restriction profile"
+    ],
+    "correctAnswer": "A",
+    "explanation": "Windows Update rings in Intune allow administrators to configure deferral periods for quality updates (0–30 days) and feature updates (0–365 days). This lets organizations stage updates across device groups, testing with a pilot group before broader rollout.",
+    "microsoftLearnUrl": "https://learn.microsoft.com/en-us/intune/protect/windows-update-for-business-configure"
+  },
+  {
+    "id": "md102-017",
+    "domain": "Manage, maintain, and protect devices",
+    "topic": "Microsoft Defender Antivirus",
+    "difficulty": "easy",
+    "question": "An administrator needs to ensure Microsoft Defender Antivirus performs a full scan every Sunday at 2 AM on all managed devices. Which Intune profile type should be used?",
+    "options": [
+      "A. Device compliance policy",
+      "B. Endpoint security - Antivirus policy",
+      "C. Windows Update ring",
+      "D. App configuration policy"
+    ],
+    "correctAnswer": "B",
+    "explanation": "Endpoint Security > Antivirus policies in Intune allow administrators to configure Microsoft Defender Antivirus settings including scheduled scan type (Quick/Full), scan day, and scan time. This provides centralized management of antivirus scanning schedules across all enrolled devices.",
+    "microsoftLearnUrl": "https://learn.microsoft.com/en-us/intune/protect/antivirus-microsoft-defender-settings-windows"
+  },
+  {
+    "id": "md102-018",
+    "domain": "Manage, maintain, and protect devices",
+    "topic": "Remote Actions",
+    "difficulty": "easy",
+    "question": "A company employee reports their laptop as stolen. An administrator needs to ensure all corporate data is removed from the device immediately. The device is Azure AD joined and Intune-enrolled. What is the most appropriate remote action?",
+    "options": [
+      "A. Retire",
+      "B. Wipe",
+      "C. Delete",
+      "D. Sync"
+    ],
+    "correctAnswer": "B",
+    "explanation": "The 'Wipe' action in Intune performs a factory reset of the device, removing all data, apps, and settings—returning it to its out-of-box state. This is appropriate for lost or stolen corporate-owned devices. 'Retire' removes only corporate data while leaving personal data intact (suitable for BYOD).",
+    "microsoftLearnUrl": "https://learn.microsoft.com/en-us/intune/remote-actions/devices-wipe"
+  },
+  {
+    "id": "md102-019",
+    "domain": "Manage, maintain, and protect devices",
+    "topic": "Intune - Device Configuration",
+    "difficulty": "hard",
+    "question": "An administrator deploys a Device Restrictions profile in Intune to block the camera on all Windows 11 devices. After deployment, users report the camera still works. After verifying the profile was assigned correctly, what should the administrator check next?",
+    "options": [
+      "A. Whether the devices are Azure AD joined or Hybrid Azure AD joined",
+      "B. Whether the profile has a conflict with another profile that allows the camera",
+      "C. Whether the devices have a TPM chip",
+      "D. Whether the users are assigned a Microsoft 365 E3 license"
+    ],
+    "correctAnswer": "B",
+    "explanation": "In Intune, when two conflicting profiles are assigned to the same device or user (one blocking the camera, one allowing it), a conflict is reported and the setting reverts to its default (unconfigured) state, which typically means the camera is allowed. Checking the 'Device configuration' status in Intune for conflicts is the correct troubleshooting step.",
+    "microsoftLearnUrl": "https://learn.microsoft.com/en-us/intune/configuration/device-profile-troubleshoot"
+  },
+  {
+    "id": "md102-020",
+    "domain": "Manage, maintain, and protect devices",
+    "topic": "Microsoft Defender for Endpoint",
+    "difficulty": "medium",
+    "question": "A company wants to onboard Windows 11 devices to Microsoft Defender for Endpoint using Intune. Which Endpoint Security policy type should be configured in Intune?",
+    "options": [
+      "A. Antivirus policy",
+      "B. Endpoint detection and response (EDR) policy",
+      "C. Attack surface reduction policy",
+      "D. Firewall policy"
+    ],
+    "correctAnswer": "B",
+    "explanation": "The Endpoint Detection and Response (EDR) policy in Intune is used to onboard Windows devices to Microsoft Defender for Endpoint. This policy configures the Defender for Endpoint sensor on devices, enabling full EDR capabilities including threat detection, investigation, and response.",
+    "microsoftLearnUrl": "https://learn.microsoft.com/en-us/intune/protect/advanced-threat-protection-configure"
+  },
+  {
+    "id": "md102-021",
+    "domain": "Manage, maintain, and protect devices",
+    "topic": "Attack Surface Reduction",
+    "difficulty": "hard",
+    "question": "A company wants to block malicious Office macros from spawning child processes as a defense against common malware delivery methods. Which Intune policy type and rule should be configured?",
+    "options": [
+      "A. Endpoint Security > Firewall - Block all inbound connections",
+      "B. Endpoint Security > Attack Surface Reduction - 'Block Office applications from creating child processes'",
+      "C. Device Configuration > Device Restrictions - Disable macro execution",
+      "D. Endpoint Security > Antivirus - Enable cloud-delivered protection"
+    ],
+    "correctAnswer": "B",
+    "explanation": "Attack Surface Reduction (ASR) rules in Microsoft Defender for Endpoint block specific behaviors commonly used by malware. The rule 'Block Office applications from creating child processes' prevents Office apps like Word and Excel from spawning processes like cmd.exe or PowerShell, a common technique used in macro-based attacks.",
+    "microsoftLearnUrl": "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference"
+  },
+  {
+    "id": "md102-022",
+    "domain": "Manage, maintain, and protect devices",
+    "topic": "Intune Reporting",
+    "difficulty": "medium",
+    "question": "An administrator needs to generate a report showing all Windows devices in Intune that are running an OS version below Windows 11 23H2. Which report in the Intune admin center should be used?",
+    "options": [
+      "A. Endpoint analytics > Recommended software",
+      "B. Reports > Windows Updates > Windows feature update report",
+      "C. Devices > All devices > filter by OS version",
+      "D. Reports > Device compliance > Non-compliant devices"
+    ],
+    "correctAnswer": "C",
+    "explanation": "In the Intune admin center under Devices > All devices, administrators can filter and sort devices by operating system version. Exporting this list or applying OS version filters allows identification of devices not yet running the desired Windows version.",
+    "microsoftLearnUrl": "https://learn.microsoft.com/en-us/intune/remote-actions/device-inventory"
+  },
+  {
+    "id": "md102-023",
+    "domain": "Manage, maintain, and protect devices",
+    "topic": "Kiosk Mode",
+    "difficulty": "medium",
+    "question": "A retail company needs Windows 11 devices to run only a single UWP app in full screen, preventing users from accessing any other applications or settings. Which Intune feature should be configured?",
+    "options": [
+      "A. App protection policy",
+      "B. Device configuration profile - Kiosk (Single app, full-screen kiosk)",
+      "C. Conditional Access policy",
+      "D. Device enrollment restriction"
+    ],
+    "correctAnswer": "B",
+    "explanation": "Intune's Kiosk configuration profile allows setting up Windows devices to run in single-app or multi-app kiosk mode. Single app full-screen kiosk mode locks the device to run only one specified UWP app, hiding all other UI elements including the Start menu, taskbar, and settings.",
+    "microsoftLearnUrl": "https://learn.microsoft.com/en-us/intune/configuration/kiosk-settings-windows"
+  },
+  {
+    "id": "md102-024",
+    "domain": "Manage applications",
+    "topic": "App Deployment",
+    "difficulty": "easy",
+    "question": "An administrator needs to deploy a Win32 app (.exe installer) to Windows 10 devices using Intune. What must be done before uploading the app to Intune?",
+    "options": [
+      "A. Convert the .exe to an .msi file",
+      "B. Package the app using the Microsoft Win32 Content Prep Tool into an .intunewin file",
+      "C. Upload the .exe directly to Intune without any conversion",
+      "D. Use the Microsoft Store for Business to host the app"
+    ],
+    "correctAnswer": "B",
+    "explanation": "Before deploying Win32 apps via Intune, the installer files must be packaged using the Microsoft Win32 Content Prep Tool (IntuneWinAppUtil.exe). This tool wraps the installer into a .intunewin file format, which is then uploaded to Intune for deployment.",
+    "microsoftLearnUrl": "https://learn.microsoft.com/en-us/intune/apps/apps-win32-prepare"
+  },
+  {
+    "id": "md102-025",
+    "domain": "Manage applications",
+    "topic": "App Protection Policies",
+    "difficulty": "medium",
+    "question": "A company wants to prevent users from copying corporate data from Outlook mobile to personal apps on iOS devices. The devices are not enrolled in MDM. Which feature provides this protection?",
+    "options": [
+      "A. Device compliance policy",
+      "B. Intune App Protection Policy (APP/MAM)",
+      "C. Conditional Access - Require approved client app",
+      "D. Azure AD Identity Protection"
+    ],
+    "correctAnswer": "B",
+    "explanation": "Intune App Protection Policies (APP), also known as MAM policies, protect corporate data within specific apps without requiring device enrollment. They can restrict actions like cut/copy/paste between managed and unmanaged apps, prevent saving to personal storage, and require PIN to open corporate apps—all without MDM enrollment.",
+    "microsoftLearnUrl": "https://learn.microsoft.com/en-us/intune/apps/app-protection-policy"
+  },
+  {
+    "id": "md102-026",
+    "domain": "Manage applications",
+    "topic": "Microsoft Store Apps",
+    "difficulty": "easy",
+    "question": "An administrator wants to deploy the new Microsoft Store app (WinGet-compatible) for all Windows 11 users via Intune. Which app type should be selected when adding the app in Intune?",
+    "options": [
+      "A. Line-of-business app",
+      "B. Microsoft Store app (new)",
+      "C. Web app",
+      "D. Built-in app"
+    ],
+    "correctAnswer": "B",
+    "explanation": "The 'Microsoft Store app (new)' app type in Intune uses the Windows Package Manager (WinGet) backend to deploy apps from the Microsoft Store. This is the modern replacement for the legacy Microsoft Store for Business approach and supports the updated Microsoft Store on Windows 11.",
+    "microsoftLearnUrl": "https://learn.microsoft.com/en-us/intune/apps/store-apps-microsoft"
+  },
+  {
+    "id": "md102-027",
+    "domain": "Manage applications",
+    "topic": "Microsoft 365 Apps",
+    "difficulty": "medium",
+    "question": "An administrator deploys Microsoft 365 Apps for Enterprise using Intune. Users report that Visio is not installed. The administrator needs to add Visio to the deployment without reinstalling all Microsoft 365 Apps. What is the best approach?",
+    "options": [
+      "A. Uninstall and redeploy Microsoft 365 Apps with Visio included",
+      "B. Create a separate Microsoft 365 Apps deployment that includes only Visio",
+      "C. Deploy Visio as a separate Win32 app",
+      "D. Modify the existing Microsoft 365 Apps configuration XML to add Visio and update the Intune app"
+    ],
+    "correctAnswer": "D",
+    "explanation": "Microsoft 365 Apps for Enterprise uses the Office Deployment Tool (ODT) XML configuration. In Intune, you can modify the existing app's configuration to add additional products like Visio without a full reinstall, as Microsoft 365 Apps supports incremental installation through Click-to-Run technology.",
+    "microsoftLearnUrl": "https://learn.microsoft.com/en-us/intune/apps/apps-add-office365"
+  },
+  {
+    "id": "md102-028",
+    "domain": "Manage applications",
+    "topic": "App Configuration Policies",
+    "difficulty": "hard",
+    "question": "A company wants to pre-configure the Outlook mobile app with the corporate Exchange account settings so users don't need to manually enter server details. The devices are MDM-enrolled iOS devices. Which Intune feature should be used?",
+    "options": [
+      "A. App protection policy",
+      "B. Device configuration profile - Email",
+      "C. App configuration policy (managed devices)",
+      "D. Conditional Access policy"
+    ],
+    "correctAnswer": "C",
+    "explanation": "App configuration policies (for managed devices) in Intune allow administrators to pre-configure app settings before the app is used. For Outlook on enrolled iOS/Android devices, you can configure the email account settings (Exchange server, domain, email address) using managed app configuration keys, providing a seamless user experience.",
+    "microsoftLearnUrl": "https://learn.microsoft.com/en-us/intune/apps/app-configuration-policies-overview"
+  },
+  {
+    "id": "md102-029",
+    "domain": "Manage, maintain, and protect devices",
+    "topic": "Local Administrator Password Solution",
+    "difficulty": "medium",
+    "question": "A company uses Azure AD-joined Windows 11 devices and wants to manage local administrator passwords automatically, storing them securely in Azure AD for IT use. Which solution should be implemented?",
+    "options": [
+      "A. Microsoft Intune - Device Restrictions (disable local admin)",
+      "B. Windows LAPS (Local Administrator Password Solution) with Azure AD",
+      "C. Group Policy - Fine-grained password policy",
+      "D. Azure AD Password Protection"
+    ],
+    "correctAnswer": "B",
+    "explanation": "Windows LAPS (Local Administrator Password Solution) integrated with Azure AD automatically generates and rotates local administrator passwords on Azure AD-joined or Hybrid Azure AD-joined devices. Passwords are stored securely in Azure AD and can be retrieved by authorized IT admins through the Intune or Azure AD portal.",
+    "microsoftLearnUrl": "https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview"
+  },
+  {
+    "id": "md102-030",
+    "domain": "Deploy and maintain Windows client",
+    "topic": "Co-management",
+    "difficulty": "hard",
+    "question": "A company currently manages Windows 10 devices with Configuration Manager (SCCM) and wants to gradually move workloads to Intune while keeping SCCM for some functions. Which Microsoft solution enables this hybrid management approach?",
+    "options": [
+      "A. Tenant attach",
+      "B. Co-management",
+      "C. Cloud Management Gateway (CMG)",
+      "D. Microsoft Endpoint Analytics"
+    ],
+    "correctAnswer": "B",
+    "explanation": "Co-management allows devices to be simultaneously managed by both Configuration Manager and Microsoft Intune. It enables organizations to gradually move management workloads (like device compliance, resource access, Windows Update policies, endpoint protection) from SCCM to Intune at their own pace.",
+    "microsoftLearnUrl": "https://learn.microsoft.com/en-us/configmgr/comanage/overview"
+  },
+  {
+    "id": "md102-031",
+    "domain": "Manage, maintain, and protect devices",
+    "topic": "Windows Firewall",
+    "difficulty": "medium",
+    "question": "An administrator needs to ensure Windows Firewall is enabled and configured on all Intune-managed Windows 11 devices, with specific inbound rules for a custom application on port 8443. Which Intune policy type is most appropriate?",
+    "options": [
+      "A. Endpoint Security > Antivirus",
+      "B. Endpoint Security > Firewall",
+      "C. Device Configuration > Device Restrictions",
+      "D. Endpoint Security > Endpoint Detection and Response"
+    ],
+    "correctAnswer": "B",
+    "explanation": "Endpoint Security > Firewall policies in Intune provide dedicated Windows Defender Firewall management, including enabling/disabling the firewall for different profiles (Domain, Private, Public) and creating custom firewall rules with specific ports, protocols, and application paths.",
+    "microsoftLearnUrl": "https://learn.microsoft.com/en-us/intune/protect/endpoint-security-firewall-policy"
+  },
+  {
+    "id": "md102-032",
+    "domain": "Manage identity and compliance",
+    "topic": "Microsoft Entra ID - Device Registration",
+    "difficulty": "medium",
+    "question": "A company has an on-premises Active Directory environment and wants Windows 10 domain-joined devices to automatically register with Azure AD without requiring user interaction. Which device join type should be configured?",
+    "options": [
+      "A. Azure AD Join",
+      "B. Hybrid Azure AD Join",
+      "C. Workplace Join",
+      "D. Azure AD Registered"
+    ],
+    "correctAnswer": "B",
+    "explanation": "Hybrid Azure AD Join is designed for environments with on-premises Active Directory. Domain-joined devices are automatically registered with Azure AD through a background process using AD Connect (Microsoft Entra Connect). This allows devices to benefit from both on-premises and cloud-based management and Conditional Access.",
+    "microsoftLearnUrl": "https://learn.microsoft.com/en-us/entra/identity/devices/hybrid-join-plan"
+  }
+]
